@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Студия «Дизайнерские Кухни» — Волгоград, ТЦ «Новострой» | Кухни и мебель на заказ от 7 дней</title>
+  <style>
+    :root {
+      --bg: #11161b;
+      --bg-card: #192129;
+      --bg-soft: #222d38;
+      --text: #f8fafc;
+      --muted: #9fb0c2;
+      --accent: #e5a96c;
+      --accent-hover: #d19152;
+      --accent-glow: rgba(229, 169, 108, 0.25);
+      --border: rgba(255, 255, 255, 0.1);
+      --wa: #25D366;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(17, 22, 27, 0.9);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 15px 0;
+    }
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f0bc84, #c98645);
+      color: #11161b;
+      font-weight: 900;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px var(--accent-glow);
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 18.5px;
+      letter-spacing: -0.02em;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .contacts-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .loc-badge {
+      font-size: 12.5px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      color: #e2e8f0;
+    }
+    .tel-link {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 15.5px;
+    }
+    .wa-cta {
+      background: var(--wa);
+      color: #062812;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 44px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+    @media (max-width: 880px) {
+      .hero { grid-template-columns: 1fr; padding: 32px 0; }
+    }
+    .top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid rgba(229, 169, 108, 0.38);
+      color: #f4c896;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(27px, 4vw, 43px);
+      line-height: 1.14;
+      font-weight: 850;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+    .hl { color: var(--accent); }
+    .lead {
+      font-size: 16.5px;
+      color: var(--muted);
+      margin-bottom: 24px;
+      max-width: 560px;
+    }
+    .perks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 11px;
+      margin-bottom: 28px;
+    }
+    .perk {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      display: flex;
+      gap: 10px;
+    }
+    .perk-check { color: var(--accent); font-weight: 900; }
+    .cta-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-main {
+      background: linear-gradient(135deg, #f0bc84, #cf8c4a);
+      color: #11161b;
+      border: none;
+      padding: 16px 26px;
+      border-radius: 13px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 12px 28px var(--accent-glow);
+      transition: transform 0.15s;
+    }
+    .btn-main:hover { transform: translateY(-2px); }
+    .cta-caption {
+      font-size: 12.5px;
+      color: var(--muted);
+      max-width: 235px;
+    }
+
+    .visual-card {
+      background: linear-gradient(160deg, var(--bg-card), var(--bg-soft));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 24px 55px rgba(0,0,0,0.42);
+    }
+    .svg-box {
+      background: #0d1217;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      height: 225px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .stat-item {
+      background: rgba(0,0,0,0.28);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 8px;
+      text-align: center;
+    }
+    .stat-item strong {
+      display: block;
+      font-size: 18px;
+      color: var(--accent);
+    }
+    .stat-item span {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Квиз */
+    .quiz-sec { padding: 32px 0 56px; }
+    .quiz-panel {
+      background: var(--bg-card);
+      border: 1px solid rgba(229, 169, 108, 0.28);
+      border-radius: 24px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 28px;
+      box-shadow: 0 22px 55px rgba(0,0,0,0.38);
+    }
+    @media (max-width: 900px) {
+      .quiz-panel { grid-template-columns: 1fr; padding: 22px; }
+    }
+    .tag-upper {
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+    .quiz-heading {
+      font-size: 24px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+    .prog-bg {
+      height: 7px;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      margin: 14px 0 22px;
+      overflow: hidden;
+    }
+    .prog-bar {
+      height: 100%;
+      background: var(--accent);
+      width: 25%;
+      transition: width 0.25s ease;
+    }
+    .q-prompt {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+    .cards-select {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 11px;
+      margin-bottom: 22px;
+    }
+    .sel-card {
+      background: var(--bg-soft);
+      border: 2px solid transparent;
+      border-radius: 13px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .sel-card:hover { border-color: rgba(255,255,255,0.22); }
+    .sel-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+    .sel-t { font-weight: 700; font-size: 14.5px; margin-bottom: 4px; }
+    .sel-s { font-size: 12px; color: var(--muted); }
+    .nav-btns {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn-back {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 11px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .inputs-wrap {
+      display: grid;
+      gap: 11px;
+      max-width: 430px;
+    }
+    .inputs-wrap input, .inputs-wrap select {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 13px 14px;
+      border-radius: 10px;
+      font-size: 15px;
+    }
+
+    .sidebar-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .est-card {
+      background: rgba(0,0,0,0.3);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 15px;
+    }
+    .est-val {
+      font-size: 25px;
+      font-weight: 850;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+    .bonus-badge {
+      display: inline-block;
+      background: rgba(37, 211, 102, 0.16);
+      color: #4ade80;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    /* Ассортимент */
+    .lineup { padding-bottom: 52px; }
+    .lineup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .item-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .item-label { font-size: 12px; color: var(--accent); font-weight: 700; }
+    .item-title { font-size: 18px; font-weight: 750; margin: 5px 0; }
+    .item-desc { font-size: 13.5px; color: var(--muted); }
+    .item-foot {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .studio-visit {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      margin-bottom: 48px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 820px) {
+      .studio-visit { grid-template-columns: 1fr; }
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.78);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-win {
+      background: #19222c;
+      border: 1px solid rgba(229, 169, 108, 0.5);
+      border-radius: 20px;
+      max-width: 460px;
+      width: 100%;
+      padding: 24px;
+    }
+    .tg-msg {
+      background: #2b5278;
+      color: #fff;
+      padding: 14px;
+      border-radius: 13px;
+      font-size: 13.5px;
+      white-space: pre-line;
+      margin: 14px 0;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 36px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-row">
+      <div class="brand">
+        <div class="brand-icon">ДК</div>
+        <div>
+          <div class="brand-title">Студия «Дизайнерские Кухни»</div>
+          <div class="brand-sub">16 лет в Волгограде • Представитель фабрики SV-Мебель</div>
+        </div>
+      </div>
+      <div class="contacts-bar">
+        <span class="loc-badge">📍 ул. 25-летия Октября, 1 стр. 18 (ТЦ «Новострой», 2 этаж)</span>
+        <a href="tel:+79033763918" class="tel-link">+7 (903) 376-39-18</a>
+        <a href="#quiz" class="wa-cta">WhatsApp расчёт</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="top-pill">★ Изготовление от 7 рабочих дней • Устанавливаем до 4 кухонь в неделю</div>
+        <h1>Дизайнерские кухни под потолок и корпусная мебель в Волгограде <span class="hl">точно под ваш бюджет</span></h1>
+        <p class="lead">От компактных кухонь для студий до комплексного оформления всей квартиры в едином стиле с профессиональным дизайнером интерьера.</p>
+
+        <div class="perks">
+          <div class="perk"><span class="perk-check">✓</span><span><strong>2 дизайн-проекта бесплатно</strong> на выбор после замера</span></div>
+          <div class="perk"><span class="perk-check">✓</span><span>Фасады МДФ, турецкий пластик AGT, фурнитура с доводчиками Boyard</span></div>
+          <div class="perk"><span class="perk-check">✓</span><span>Фабричная мебель SV-Мебель в наличии и на заказ от 7 дней</span></div>
+          <div class="perk"><span class="perk-check">✓</span><span>Подбор штор, жалюзи и текстиля в тон вашему интерьеру</span></div>
+        </div>
+
+        <div class="cta-group">
+          <a href="#quiz" class="btn-main">Рассчитать стоимость за 45 сек →</a>
+          <span class="cta-caption">Узнайте предварительную цену онлайн + закрепите 2 бесплатных дизайн-проекта</span>
+        </div>
+      </div>
+
+      <div class="visual-card">
+        <div class="svg-box">
+          <svg viewBox="0 0 420 210" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="28" y="20" width="364" height="170" rx="10" fill="#192129" stroke="#e5a96c" stroke-opacity="0.5" stroke-width="2"/>
+            <rect x="44" y="32" width="82" height="58" rx="4" fill="#273442" stroke="#9fb0c2" stroke-width="1.2"/>
+            <rect x="132" y="32" width="82" height="58" rx="4" fill="#273442" stroke="#9fb0c2" stroke-width="1.2"/>
+            <rect x="220" y="32" width="82" height="58" rx="4" fill="#273442" stroke="#9fb0c2" stroke-width="1.2"/>
+            <rect x="308" y="32" width="68" height="144" rx="4" fill="#324152" stroke="#e5a96c" stroke-width="1.6"/>
+            <rect x="44" y="114" width="258" height="7" rx="3" fill="#e5a96c"/>
+            <rect x="44" y="125" width="82" height="51" rx="4" fill="#11161b" stroke="#64748b"/>
+            <rect x="132" y="125" width="82" height="51" rx="4" fill="#1e293b" stroke="#e5a96c"/>
+            <rect x="220" y="125" width="82" height="51" rx="4" fill="#11161b" stroke="#64748b"/>
+            <text x="48" y="106" fill="#f6d5b0" font-size="11.5" font-family="sans-serif" font-weight="bold">Кухни под потолок • Керамогранитные мойки</text>
+          </svg>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-item"><strong>16 лет</strong><span>опыта в Волгограде</span></div>
+          <div class="stat-item"><strong>от 7 дн.</strong><span>быстрое изготовление</span></div>
+          <div class="stat-item"><strong>2 проекта</strong><span>дизайнера бесплатно</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Онлайн-Квиз -->
+    <section class="quiz-sec" id="quiz">
+      <div class="quiz-panel">
+        <div>
+          <div class="tag-upper" id="qTag">Шаг 1 из 4 • Онлайн-просчёт студии</div>
+          <h2 class="quiz-heading">Рассчитайте стоимость вашей кухни или мебели за 1 минуту</h2>
+          <div class="prog-bg"><div class="prog-bar" id="qBar"></div></div>
+
+          <div id="qContent"></div>
+
+          <div class="nav-btns">
+            <button class="btn-back" id="qPrev" onclick="stepBack()" style="visibility:hidden;">← Назад</button>
+            <button class="btn-main" id="qNext" onclick="stepFwd()">Далее →</button>
+          </div>
+        </div>
+
+        <aside class="sidebar-box">
+          <div>
+            <div class="est-card">
+              <div style="font-size:12px; color:var(--muted);">Предварительный ориентир цены:</div>
+              <div class="est-val" id="qPrice">от 55 000 ₽</div>
+              <div style="font-size:11.5px; color:var(--muted); margin-top:5px;">Подберём комплектацию строго под ваш бюджет</div>
+            </div>
+            <p style="font-size:13px; color:var(--muted); margin-top:14px;">
+              Консультирует лично руководитель студии Светлана — без навязчивых звонков, пришлём аккуратный расчёт в удобный мессенджер.
+            </p>
+          </div>
+          <div style="border-top:1px dashed var(--border); padding-top:14px;">
+            <span class="bonus-badge">🎁 Подарок при расчёте с сайта</span>
+            <div style="font-weight:700; font-size:14px;">Консультация дизайнера интерьера + 2 варианта 3D-проекта бесплатно</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Реальные направления студии -->
+    <section class="lineup">
+      <h2 style="font-size:27px; font-weight:800;">Решения студии «Дизайнерские Кухни»</h2>
+      <p style="color:var(--muted); font-size:15px; margin-top:4px;">Индивидуальное изготовление и фабричная программа SV-Мебель с быстрой установкой</p>
+      <div class="lineup-grid">
+        <div class="item-card">
+          <div>
+            <div class="item-label">Индивидуальные проекты и под потолок</div>
+            <div class="item-title">Современные кухни (МДФ, пластик AGT, Лофт)</div>
+            <div class="item-desc">Идеально даже для небольших пространств и квартир-студий. Плавные доводчики Boyard, влагостойкие столешницы, мойки из керамогранита.</div>
+          </div>
+          <div class="item-foot">
+            <strong style="font-size:17px;">от 55 000 ₽</strong>
+            <span style="font-size:12px; color:var(--muted);">2 проекта в подарок</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div>
+            <div class="item-label">Вместительное хранение</div>
+            <div class="item-title">Шкафы-купе, прихожие, спальни и детские</div>
+            <div class="item-desc">Оформление всей квартиры в едином стиле и цветовой гамме вместе с дизайнером интерьера. Сроки производства — от 7 рабочих дней.</div>
+          </div>
+          <div class="item-foot">
+            <strong style="font-size:17px;">от 38 000 ₽</strong>
+            <span style="font-size:12px; color:var(--muted);">Точный замер</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div>
+            <div class="item-label">Фабрика SV-Мебель + Декор окон</div>
+            <div class="item-title">Гостиные + Пошив штор и жалюзи</div>
+            <div class="item-desc">Современные модульные гостиные от гиганта российского производства по доступным ценам, а также текстильное оформление окон под ключ.</div>
+          </div>
+          <div class="item-foot">
+            <strong style="font-size:17px;">от 19 000 ₽</strong>
+            <span style="font-size:12px; color:var(--muted);">В наличии и под заказ</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="studio-visit">
+      <div>
+        <div class="tag-upper">Приглашаем в нашу студию</div>
+        <h3 style="font-size:24px; font-weight:800; margin:6px 0 10px;">ТЦ «Новострой», 2 этаж — посмотрите фасады и фурнитуру вживую</h3>
+        <p style="color:var(--muted); font-size:14.5px; margin-bottom:14px;">
+          📍 <strong>Адрес:</strong> г. Волгоград, ул. 25-летия Октября, 1 стр. 18 (ТЦ «Новострой», 2 этаж, студия «Дизайнерские Кухни»).<br/>
+          📞 <strong>Телефоны (WhatsApp / Viber):</strong> +7 (903) 376-39-18 (Светлана), +7 (903) 386-39-18
+        </p>
+        <p style="color:var(--muted); font-size:13.5px;">
+          Выезжаем на замер и установку во все районы Волгограда: Советский, Кировский, Ворошиловский, Центральный, Красноармейский, Дзержинский, Краснооктябрьский и ТЗР.
+        </p>
+      </div>
+      <div style="background:var(--bg-soft); border:1px solid var(--border); border-radius:16px; padding:22px;">
+        <div style="font-weight:750; font-size:16px; margin-bottom:8px;">Запишитесь на бесплатный замер и консультацию дизайнера</div>
+        <p style="font-size:13.5px; color:var(--muted); margin-bottom:16px;">Ответьте на 4 вопроса в калькуляторе выше — мы подготовим расчёт и 2 варианта планировки специально под вашу комнату.</p>
+        <a href="#quiz" class="btn-main" style="width:100%; justify-content:center;">Перейти к расчёту →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Студия «Дизайнерские Кухни» • г. Волгоград, ул. 25-летия Октября, 1 стр. 18 (ТЦ «Новострой», 2 этаж) • Тел. +7 (903) 376-39-18
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="svModal">
+    <div class="modal-win">
+      <div style="font-weight:800; font-size:16px; color:var(--accent);">📲 Светлана, вот так готовая заявка с сайта прилетает вам в WhatsApp / Telegram:</div>
+      <div class="tg-msg" id="svMsg"></div>
+      <p style="font-size:12.5px; color:var(--muted); margin-bottom:16px;">
+        Клиент сам выбирает параметры мебели и район Волгограда, а вы сразу получаете тёплый контакт на замер или визит в ТЦ «Новострой»!
+      </p>
+      <button class="btn-main" style="width:100%; justify-content:center;" onclick="document.getElementById('svModal').classList.remove('open')">Отлично, понятно!</button>
+    </div>
+  </div>
+
+  <script>
+    const Q_STEPS = [
+      {
+        q: "1. Что планируете рассчитать?",
+        opts: [
+          { t: "Кухню под потолок / Модерн", s: "МДФ, пластик AGT, доводчики", p: 92000 },
+          { t: "Компактную / Бюджетную кухню", s: "Для студии или небольшой кухни", p: 55000 },
+          { t: "Шкаф-купе / Спальню / Гостиную", s: "На заказ или фабрика SV-Мебель", p: 38000 },
+          { t: "Всю квартиру в едином стиле", s: "Мебель + дизайнер + шторы/жалюзи", p: 165000 }
+        ]
+      },
+      {
+        q: "2. Какой стиль и материалы вам ближе?",
+        opts: [
+          { t: "Современный минимализм / Лофт", s: "Гладкие матовые или глянцевые фасады", p: 14000 },
+          { t: "Уютная классика / Древесные тона", s: "Тёплые текстуры и практичность", p: 8000 },
+          { t: "Фабричная модульная серия", s: "Быстрая поставка от 7 дней", p: 0 },
+          { t: "Нужен совет дизайнера", s: "Выберу из 2 бесплатных проектов", p: 10000 }
+        ]
+      },
+      {
+        q: "3. В каком районе Волгограда находится квартира/дом?",
+        opts: [
+          { t: "Советский / Кировский / Ворошиловский", s: "Рядом с ТЦ «Новострой»", p: 0 },
+          { t: "Центральный / Дзержинский", s: "Выезд мастера и дизайнера", p: 0 },
+          { t: "Красноармейский район", s: "Выезд мастера и дизайнера", p: 0 },
+          { t: "Краснооктябрьский / ТЗР / Область", s: "По согласованию удобного времени", p: 0 }
+        ]
+      }
+    ];
+
+    let cur = 0;
+    let ans = [0, 0, 0];
+
+    function getEst() {
+      const sum = Q_STEPS[0].opts[ans[0]].p + Q_STEPS[1].opts[ans[1]].p + Q_STEPS[2].opts[ans[2]].p;
+      return "≈ " + sum.toLocaleString("ru-RU") + " ₽";
+    }
+
+    function draw() {
+      document.getElementById("qTag").textContent = `Шаг ${cur + 1} из 4 • Онлайн-просчёт студии`;
+      document.getElementById("qBar").style.width = ((cur + 1) * 25) + "%";
+      document.getElementById("qPrice").textContent = getEst();
+      document.getElementById("qPrev").style.visibility = cur > 0 ? "visible" : "hidden";
+
+      const nxt = document.getElementById("qNext");
+      const box = document.getElementById("qContent");
+
+      if (cur < 3) {
+        nxt.style.display = "inline-flex";
+        const st = Q_STEPS[cur];
+        box.innerHTML = `
+          <div class="q-prompt">${st.q}</div>
+          <div class="cards-select">
+            ${st.opts.map((o, idx) => `
+              <div class="sel-card ${ans[cur] === idx ? 'active' : ''}" onclick="pick(${idx})">
+                <div class="sel-t">${o.t}</div>
+                <div class="sel-s">${o.s}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else {
+        nxt.style.display = "none";
+        box.innerHTML = `
+          <div class="q-prompt">4. Куда отправить расчёт (${getEst()}) и закрепить 2 бесплатных дизайн-проекта?</div>
+          <div class="inputs-wrap">
+            <select id="cWay">
+              <option value="WhatsApp">Прислать в WhatsApp</option>
+              <option value="Telegram / Viber">Прислать в Telegram / Viber</option>
+              <option value="Звонок Светланы">Позвонить и проконсультировать</option>
+            </select>
+            <input type="text" id="cName" placeholder="Ваше имя" />
+            <input type="tel" id="cPhone" placeholder="+7 (9__) ___-__-__" />
+            <button class="btn-main" style="justify-content:center;" onclick="sendDemo()">Получить расчёт + 2 дизайн-проекта →</button>
+          </div>
+        `;
+      }
+    }
+
+    function pick(i) { ans[cur] = i; draw(); }
+    function stepFwd() { if (cur < 3) { cur++; draw(); } }
+    function stepBack() { if (cur > 0) { cur--; draw(); } }
+
+    function sendDemo() {
+      const name = document.getElementById("cName").value.trim() || "Марина";
+      const phone = document.getElementById("cPhone").value.trim() || "+7 (903) 000-00-00";
+      const way = document.getElementById("cWay").value;
+      const text = `🔥 Новая заявка — Студия «Дизайнерские Кухни»!\n\n👤 Клиент: ${name}\n📞 Телефон: ${phone} (${way})\n💰 Предварительный ориентир: ${getEst()}\n\n📋 Выбрано в калькуляторе:\n• Запрос: ${Q_STEPS[0].opts[ans[0]].t}\n• Стиль: ${Q_STEPS[1].opts[ans[1]].t}\n• Район Волгограда: ${Q_STEPS[2].opts[ans[2]].t}\n🎁 Бонус: 2 дизайн-проекта бесплатно`;
+      document.getElementById("svMsg").textContent = text;
+      document.getElementById("svModal").classList.add("open");
+    }
+
+    draw();
+  </script>
+</body>
+</html>

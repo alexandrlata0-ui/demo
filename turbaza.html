@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Загородный отдых и баня в Волго-Ахтубинской пойме — Расчёт брони</title>
+  <style>
+    :root {
+      --bg: #0f141c;
+      --bg-card: #171f2c;
+      --bg-soft: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --accent-glow: rgba(245, 158, 11, 0.22);
+      --border: rgba(255, 255, 255, 0.09);
+      --success: #10b981;
+      --tg: #2AABEE;
+      --wa: #25D366;
+      --radius: 16px;
+    }
+
+    [data-theme="detailing"] {
+      --bg: #0b0f17;
+      --bg-card: #131a27;
+      --bg-soft: #1b2538;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --accent-glow: rgba(56, 189, 248, 0.24);
+    }
+
+    [data-theme="turbaza"] {
+      --bg: #0e1915;
+      --bg-card: #152620;
+      --bg-soft: #1e352d;
+      --accent: #34d399;
+      --accent-hover: #059669;
+      --accent-glow: rgba(52, 211, 153, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      transition: background-color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    /* Панель фрилансера (переключатель ниш и быстрая подстановка имени клиента) */
+    .freelancer-bar {
+      background: linear-gradient(90deg, #1e1b4b, #312e81);
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      padding: 10px 16px;
+      font-size: 13px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .freelancer-bar.hidden {
+      display: none;
+    }
+    .fb-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .fb-badge {
+      background: rgba(255,255,255,0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      color: #e0e7ff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .fb-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .fb-tab {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .fb-tab:hover {
+      background: rgba(255,255,255,0.18);
+    }
+    .fb-tab.active {
+      background: #fff;
+      color: #1e1b4b;
+      border-color: #fff;
+    }
+    .fb-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .fb-btn {
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: #a7f3d0;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .fb-btn.hide-btn {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.2);
+      color: #cbd5e1;
+    }
+    .customizer-drawer {
+      max-width: 1160px;
+      margin: 10px auto 0;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255,255,255,0.2);
+      display: none;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px;
+    }
+    .customizer-drawer.open {
+      display: grid;
+    }
+    .customizer-drawer input {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fff;
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      width: 100%;
+    }
+
+    .restore-bar-btn {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      z-index: 999;
+      background: #312e81;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    /* Основная сетка сайта */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 20, 28, 0.75);
+      backdrop-filter: blur(10px);
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #0b0f17;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 19px;
+      box-shadow: 0 0 24px var(--accent-glow);
+    }
+    .brand-name {
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .nav-contacts {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .geo-pill {
+      font-size: 12.5px;
+      color: var(--muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .phone-link {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .messenger-btns {
+      display: flex;
+      gap: 8px;
+    }
+    .msg-btn {
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      cursor: pointer;
+    }
+    .msg-tg { background: var(--tg); }
+    .msg-wa { background: var(--wa); color: #072614; }
+
+    /* Hero */
+    .hero {
+      padding: 54px 0 46px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding: 34px 0; }
+    }
+    .rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .stars { color: #fbbf24; letter-spacing: 1px; }
+    h1 {
+      font-size: clamp(28px, 4.2vw, 46px);
+      line-height: 1.13;
+      font-weight: 850;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+    }
+    .highlight {
+      color: var(--accent);
+    }
+    .hero-subtitle {
+      font-size: 17px;
+      color: var(--muted);
+      margin-bottom: 26px;
+      max-width: 560px;
+    }
+    .hero-bullets {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .bullet-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .bullet-check {
+      color: var(--accent);
+      font-weight: 900;
+      font-size: 16px;
+      line-height: 1.2;
+    }
+    .cta-row {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0f17;
+      border: none;
+      padding: 16px 26px;
+      border-radius: 13px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 28px var(--accent-glow);
+      transition: transform 0.15s, background 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+    .cta-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      max-width: 220px;
+    }
+
+    /* Правая визуальная карточка Hero */
+    .hero-visual {
+      background: linear-gradient(155deg, var(--bg-card), var(--bg-soft));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      position: relative;
+      box-shadow: 0 24px 50px rgba(0,0,0,0.38);
+    }
+    .visual-svg-wrap {
+      width: 100%;
+      height: 230px;
+      border-radius: 14px;
+      background: rgba(0,0,0,0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .visual-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .stat-box {
+      background: rgba(0,0,0,0.25);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .stat-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Секция Квиз-Калькулятора */
+    .quiz-section {
+      padding: 36px 0 56px;
+    }
+    .quiz-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 34px;
+      box-shadow: 0 20px 55px rgba(0,0,0,0.35);
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 28px;
+    }
+    @media (max-width: 900px) {
+      .quiz-box { grid-template-columns: 1fr; padding: 22px; }
+    }
+    .quiz-header {
+      margin-bottom: 20px;
+    }
+    .quiz-step-label {
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .quiz-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+    .progress-track {
+      height: 7px;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 14px 0 24px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 25%;
+      transition: width 0.3s ease;
+    }
+    .quiz-question {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .opt-card {
+      background: var(--bg-soft);
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 15px;
+      cursor: pointer;
+      transition: all 0.18s;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .opt-card:hover {
+      border-color: rgba(255,255,255,0.22);
+    }
+    .opt-card.selected {
+      border-color: var(--accent);
+      background: rgba(255,255,255,0.05);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+    .opt-title {
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .opt-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .quiz-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn-back {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 12px 18px;
+      border-radius: 11px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .lead-form {
+      display: grid;
+      gap: 12px;
+      max-width: 440px;
+      margin-bottom: 14px;
+    }
+    .lead-form input, .lead-form select {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 13px 15px;
+      border-radius: 11px;
+      font-size: 15px;
+    }
+
+    /* Боковая колонка бонуса в квизе */
+    .quiz-sidebar {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .estimate-live {
+      background: rgba(0,0,0,0.28);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .est-caption {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .est-price {
+      font-size: 26px;
+      font-weight: 850;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+    .bonus-box {
+      border-top: 1px dashed var(--border);
+      padding-top: 14px;
+    }
+    .bonus-tag {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    /* Портфолио / Примеры с ценами */
+    .section-title {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 26px;
+      font-size: 15px;
+    }
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-bottom: 54px;
+    }
+    .case-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .case-district {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .case-name {
+      font-size: 18px;
+      font-weight: 750;
+      margin: 4px 0 6px;
+    }
+    .case-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .case-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .case-price {
+      font-weight: 800;
+      font-size: 17px;
+    }
+    .case-time {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Блок Карты и Контакты по Волгограду */
+    .map-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      margin-bottom: 50px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 820px) {
+      .map-block { grid-template-columns: 1fr; }
+    }
+    .districts-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .d-tag {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      color: #e2e8f0;
+    }
+
+    /* Модалка демонстрации прилёта заявки в Telegram владельца */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 18px;
+    }
+    .modal-backdrop.show {
+      display: flex;
+    }
+    .tg-modal {
+      background: #17212b;
+      border: 1px solid rgba(42, 171, 238, 0.45);
+      border-radius: 20px;
+      max-width: 460px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+    }
+    .tg-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 16px;
+    }
+    .tg-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--tg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+    .tg-bubble {
+      background: #2b5278;
+      border-radius: 14px 14px 14px 4px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #fff;
+      margin-bottom: 16px;
+      white-space: pre-line;
+    }
+    .tg-explain {
+      font-size: 12.5px;
+      color: #94a3b8;
+      margin-bottom: 16px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 40px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body data-theme="turbaza">
+
+  <!-- Панель фрилансера: позволяет переключать 3 ниши и вписывать название реального клиента за 10 секунд -->
+  <div class="freelancer-bar hidden" id="freelancerBar" style="display:none!important">
+    <div class="fb-inner">
+      <div class="fb-badge">🛠 Режим демонстрации (для вас)</div>
+      <div class="fb-tabs">
+        <button class="fb-tab active" onclick="switchNiche('kitchen', this)">1. Кухни и мебель</button>
+        <button class="fb-tab" onclick="switchNiche('detailing', this)">2. Авто / Детейлинг</button>
+        <button class="fb-tab" onclick="switchNiche('turbaza', this)">3. Турбаза / Пойма</button>
+      </div>
+      <div class="fb-controls">
+        <button class="fb-btn" onclick="toggleCustomizer()">✏️ Вписать клиента</button>
+        <button class="fb-btn hide-btn" onclick="hideFreelancerBar()">👁 Как видит заказчик</button>
+      </div>
+    </div>
+    <div class="customizer-drawer" id="customizerDrawer">
+      <input type="text" id="inpBrand" placeholder="Название фирмы (напр. FINIK MEBEL)" oninput="applyCustomBrand()" />
+      <input type="text" id="inpAddress" placeholder="Адрес (напр. Волгоград, ул. Качинцев, 74Б)" oninput="applyCustomBrand()" />
+      <input type="text" id="inpPhone" placeholder="Телефон (напр. +7 (904) 433-92-12)" oninput="applyCustomBrand()" />
+    </div>
+  </div>
+
+  <button class="restore-bar-btn" id="restoreBtn" style="display:none!important" onclick="showFreelancerBar()">⚙️ Вернуть панель настройки</button>
+
+  <!-- Шапка сайта клиента -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-logo" id="uiLogo">МВ</div>
+        <div>
+          <div class="brand-name" id="uiBrandName">ВолгаМебель Про</div>
+          <div class="brand-sub" id="uiBrandSub">Собственное производство в Волгограде</div>
+        </div>
+      </div>
+      <div class="nav-contacts">
+        <span class="geo-pill" id="uiAddress">📍 Волгоград, Дзержинский р-н • Выезд по всему городу и Волжскому</span>
+        <a href="#quiz" class="phone-link" id="uiPhone">+7 (960) 881-00-00</a>
+        <div class="messenger-btns">
+          <a href="#quiz" class="msg-btn msg-tg">Telegram</a>
+          <a href="#quiz" class="msg-btn msg-wa">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Первый экран -->
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="rating-badge">
+          <span class="stars">★★★★★</span>
+          <span id="uiRatingText">Рейтинг 4.9 на Яндекс Картах и 2ГИС • Волгоград</span>
+        </div>
+        <h1 id="uiHeroTitle">Кухни и шкафы на заказ по вашим размерам в Волгограде <span class="highlight">за 14–21 день</span></h1>
+        <p class="hero-subtitle" id="uiHeroSub">Без салонных наценок 40%: изготавливаем в собственном цеху, аккуратно прячем газовые котлы, колонки и трубы, привозим и собираем под ключ.</p>
+
+        <div class="hero-bullets" id="uiBullets"></div>
+
+        <div class="cta-row">
+          <a href="#quiz" class="btn-primary">Рассчитать стоимость за 45 сек →</a>
+          <span class="cta-note" id="uiCtaNote">Бесплатный расчёт в 3 вариантах бюджета + подарок за прохождение</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="visual-svg-wrap" id="uiSvgWrap"></div>
+        <div class="visual-stats" id="uiStats"></div>
+      </div>
+    </section>
+
+    <!-- Интерактивный Квиз-Калькулятор -->
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-box">
+        <div>
+          <div class="quiz-header">
+            <div class="quiz-step-label" id="quizStepLabel">Шаг 1 из 4 • Онлайн-калькулятор</div>
+            <div class="quiz-title" id="uiQuizMainTitle">Узнайте точную цену и зафиксируйте бонус</div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+
+          <div id="quizStepContainer"></div>
+
+          <div class="quiz-nav" id="quizNav">
+            <button class="btn-back" id="btnBack" onclick="prevStep()" style="visibility:hidden;">← Назад</button>
+            <button class="btn-primary" id="btnNext" onclick="nextStep()">Далее →</button>
+          </div>
+        </div>
+
+        <aside class="quiz-sidebar">
+          <div>
+            <div class="estimate-live">
+              <div class="est-caption">Предварительный ориентир цены:</div>
+              <div class="est-price" id="liveEstimate">от 115 000 ₽</div>
+              <div class="est-caption" style="margin-top:6px;">Меняется автоматически при выборе параметров</div>
+            </div>
+            <div style="margin-top:16px; font-size:13px; color:var(--muted);" id="uiSidebarHint">
+              Мы не звоним навязчиво по 10 раз — пришлём аккуратный расчёт и примеры работ прямо в ваш WhatsApp или Telegram.
+            </div>
+          </div>
+
+          <div class="bonus-box">
+            <span class="bonus-tag">🎁 Бонус при расчёте сегодня</span>
+            <div style="font-weight:700; font-size:14.5px;" id="uiBonusTitle">Бесплатный 3D-проект + каменная мойка в подарок</div>
+            <div style="font-size:12px; color:var(--muted); margin-top:4px;">Закрепится за вашим номером телефона после 4-го шага</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Примеры реальных работ по районам Волгограда -->
+    <section>
+      <h2 class="section-title" id="uiCasesHeading">Выполненные проекты в Волгограде и Волжском</h2>
+      <p class="section-sub" id="uiCasesSub">Прозрачные цены и реальные сроки — посмотрите, что уже сделали для жителей города</p>
+      <div class="cases-grid" id="uiCasesGrid"></div>
+    </section>
+
+    <!-- География работы и блок доверия Карт -->
+    <section class="map-block">
+      <div>
+        <div class="quiz-step-label">Работаем по всему городу</div>
+        <h3 style="font-size:24px; font-weight:800; margin:6px 0 10px;" id="uiGeoTitle">Быстрый выезд во все 8 районов Волгограда, Волжский и Краснослободск</h3>
+        <p style="color:var(--muted); font-size:14.5px;" id="uiGeoText">Нас легко найти на Яндекс Картах и в 2ГИС: честные отзывы с фотографиями клиентов, прозрачный договор и фиксированная смета без доплат в процессе.</p>
+        <div class="districts-cloud">
+          <span class="d-tag">Центральный</span>
+          <span class="d-tag">Дзержинский</span>
+          <span class="d-tag">Ворошиловский</span>
+          <span class="d-tag">Советский</span>
+          <span class="d-tag">Краснооктябрьский</span>
+          <span class="d-tag">Тракторозаводский</span>
+          <span class="d-tag">Кировский</span>
+          <span class="d-tag">Красноармейский</span>
+          <span class="d-tag">г. Волжский</span>
+          <span class="d-tag">Краснослободск / Пойма</span>
+        </div>
+      </div>
+      <div style="background:var(--bg-soft); border:1px solid var(--border); border-radius:16px; padding:22px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <strong style="font-size:16px;">Карточка организации на Картах</strong>
+          <span style="background:rgba(16,185,129,0.18); color:#34d399; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700;">Проверено ✓</span>
+        </div>
+        <div style="font-size:13.5px; color:var(--muted); margin-bottom:14px;">
+          • Заполненный прайс-лист с актуальными ценами<br/>
+          • Прямая запись в WhatsApp и Telegram в 1 клик<br/>
+          • Построение маршрута прямо до входа / парковки
+        </div>
+        <a href="#quiz" class="btn-primary" style="width:100%; justify-content:center;">Записаться / Получить расчёт</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span id="uiFooterBrand">© 2026 ВолгаМебель Про</span> • г. Волгоград • Информация на сайте не является публичной офертой
+    </div>
+  </footer>
+
+  <!-- Модальное окно: показывает владельцу бизнеса, как мгновенно ему в Telegram прилетает заявка -->
+  <div class="modal-backdrop" id="tgModal">
+    <div class="tg-modal">
+      <div class="tg-header">
+        <div class="tg-avatar">TG</div>
+        <div>
+          <div style="font-weight:700; font-size:15px;">Бот заявок с сайта (Демо)</div>
+          <div style="font-size:12px; color:#38bdf8;">мгновенное уведомление владельцу бизнеса</div>
+        </div>
+      </div>
+      <div class="tg-bubble" id="tgBubbleText"></div>
+      <div class="tg-explain">
+        💡 <strong>Как это работает в реальности:</strong> как только клиент нажимает кнопку на сайте, владелец бизнеса за 2 секунды получает вот такое готовое сообщение себе в личный Telegram со всеми ответами квиза и телефоном клиента!
+      </div>
+      <button class="btn-primary" style="width:100%; justify-content:center;" onclick="closeModal()">Отлично, всё понятно!</button>
+    </div>
+  </div>
+
+  <script>
+    const NICHES = {
+      kitchen: {
+        logo: "ВМ",
+        brand: "ВолгаМебель Про",
+        sub: "Собственное производство в Волгограде",
+        address: "📍 Волгоград, Дзержинский р-н • Выезд в любой район и Волжский",
+        phone: "+7 (960) 881-00-00",
+        rating: "Рейтинг 4.9 на Яндекс Картах и 2ГИС • 140+ кухонь в Волгограде",
+        heroTitle: 'Кухни и шкафы на заказ по вашим размерам в Волгограде <span class="highlight">за 14–21 день</span>',
+        heroSub: "Без салонных наценок 40%: делаем в собственном цеху, аккуратно прячем газовые котлы, колонки и трубы, доставляем и собираем под ключ.",
+        bullets: [
+          "Бесплатный замер с образцами фасадов в любом районе",
+          "Фурнитура с доводчиками с ресурсом 100 000 открываний",
+          "Фиксируем цену и точный срок в официальном договоре",
+          "Рассрочка 0% без переплат на 6 месяцев"
+        ],
+        ctaNote: "Расчёт в 3 вариантах бюджета + каменная мойка в подарок",
+        svg: `<svg viewBox="0 0 420 210" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="30" y="25" width="360" height="160" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="2"/>
+          <rect x="45" y="38" width="80" height="52" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="1.2"/>
+          <rect x="132" y="38" width="80" height="52" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="1.2"/>
+          <rect x="219" y="38" width="80" height="52" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="1.2"/>
+          <rect x="306" y="38" width="70" height="134" rx="4" fill="#475569" stroke="#f59e0b" stroke-width="1.5"/>
+          <rect x="45" y="112" width="254" height="8" rx="3" fill="#f59e0b"/>
+          <rect x="45" y="124" width="80" height="48" rx="4" fill="#0f172a" stroke="#64748b"/>
+          <rect x="132" y="124" width="80" height="48" rx="4" fill="#1e293b" stroke="#f59e0b"/>
+          <circle cx="158" cy="138" r="4" fill="#f59e0b"/><circle cx="186" cy="138" r="4" fill="#f59e0b"/>
+          <rect x="219" y="124" width="80" height="48" rx="4" fill="#0f172a" stroke="#64748b"/>
+          <text x="50" y="106" fill="#fde68a" font-size="11" font-family="sans-serif" font-weight="bold">LED-подсветка рабочей зоны в подарок</text>
+        </svg>`,
+        stats: [
+          { num: "от 14 дн.", label: "изготовление" },
+          { num: "3 года", label: "гарантия по договору" },
+          { num: "0 ₽", label: "выезд замерщика" }
+        ],
+        quizMainTitle: "Рассчитайте стоимость вашей кухни за 4 шага",
+        bonusTitle: "Бесплатный 3D-дизайн + каменная мойка в подарок",
+        steps: [
+          {
+            q: "1. Какую планировку кухни планируете?",
+            options: [
+              { title: "Прямая (вдоль стены)", desc: "Компактная и практичная", add: 115000 },
+              { title: "Угловая (Г-образная)", desc: "Самый популярный вариант", add: 165000 },
+              { title: "П-образная / С островом", desc: "Максимум рабочей зоны", add: 230000 },
+              { title: "Нужен шкаф-купе / Гардеробная", desc: "Встроенная мебель в потолок", add: 85000 }
+            ]
+          },
+          {
+            q: "2. Какой материал фасадов вам ближе?",
+            options: [
+              { title: "МДФ в плёнке Софт-тач", desc: "Не оставляет отпечатков, выгодная цена", add: 0 },
+              { title: "Акрил / Пластик HPL", desc: "Суперстойкий к влаге и царапинам", add: 28000 },
+              { title: "МДФ Эмаль (крашеный)", desc: "Премиальный вид, любой оттенок", add: 45000 },
+              { title: "Пока не знаю — посоветуйте", desc: "Покажем живые образцы на замере", add: 15000 }
+            ]
+          },
+          {
+            q: "3. В каком районе нужен замер и установка?",
+            options: [
+              { title: "Центральный / Ворошиловский / Дзержинский", desc: "Бесплатный выезд мастера", add: 0 },
+              { title: "Краснооктябрьский / ТЗР / г. Волжский", desc: "Бесплатный выезд мастера", add: 0 },
+              { title: "Советский / Кировский / Красноармейский", desc: "Бесплатный выезд мастера", add: 0 },
+              { title: "Область / Частный сектор / Пойма", desc: "По согласованию времени", add: 0 }
+            ]
+          }
+        ],
+        casesHeading: "Свежие проекты в Волгограде и Волжском",
+        casesSub: "Посмотрите реальные кухни и шкафы с итоговой стоимостью под ключ",
+        cases: [
+          { district: "Дзержинский р-н, ЖК Бейкер Стрит", name: "Угловая кухня в потолок 3,4 × 1,8 м", desc: "Фасады МДФ Софт-тач, скрыли двухконтурный котёл, фурнитура с доводчиками, подсветка.", price: "178 000 ₽", time: "Срок: 17 дней" },
+          { district: "Советский р-н, Родниковая Долина", name: "Прямая кухня 2,8 м + пенал под технику", desc: "Фасады пластик под дерево + графит, влагостойкая столешница 38 мм, монтаж за 1 день.", price: "134 000 ₽", time: "Срок: 14 дней" },
+          { district: "г. Волжский, 28-й микрорайон", name: "Встроенный распашной шкаф 3,1 м", desc: "Четыре секции до потолка, зеркало в пол, ящики полного выдвижения.", price: "89 000 ₽", time: "Срок: 12 дней" }
+        ]
+      },
+
+      detailing: {
+        logo: "DT",
+        brand: "Волга Детейлинг Студия",
+        sub: "Профессиональный уход и защита кузова",
+        address: "📍 Волгоград, ул. Качинцев, 74Б • Охраняемый бокс с видеонаблюдением",
+        phone: "+7 (904) 433-00-00",
+        rating: "Рейтинг 5.0 на Яндекс Картах и 2ГИС • Фотоотчёт каждого этапа",
+        heroTitle: 'Вернём вашему авто салонный блеск и защитим кузов <span class="highlight">с гарантией до 5 лет</span>',
+        heroSub: "Полировка, керамика, бронеплёнка зон риска и глубокая химчистка салона в Волгограде с соблюдением заводских технологий.",
+        bullets: [
+          "Оригинальная полиуретановая плёнка — не желтеет на южном солнце",
+          "Деликатная химчистка с полным разбором и озонацией салона",
+          "Ежедневный видеоотчёт процесса вам в WhatsApp / Telegram",
+          "Охраняемый тёплый бокс 24/7 и оплата по факту приёмки"
+        ],
+        ctaNote: "Узнайте точную смету под ваш кузов + антидождь лобового стекла в подарок",
+        svg: `<svg viewBox="0 0 420 210" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M60 135 L95 92 C108 78 128 72 155 72 L255 72 C282 72 304 82 325 102 L365 122 C376 127 380 138 378 148 L372 156 L52 156 L50 144 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+          <path d="M115 95 L155 80 L255 80 L298 102 Z" fill="#0f172a" stroke="#7dd3fc" stroke-width="1.5"/>
+          <circle cx="115" cy="156" r="24" fill="#0b0f17" stroke="#38bdf8" stroke-width="3"/><circle cx="115" cy="156" r="10" fill="#38bdf8"/>
+          <circle cx="315" cy="156" r="24" fill="#0b0f17" stroke="#38bdf8" stroke-width="3"/><circle cx="315" cy="156" r="10" fill="#38bdf8"/>
+          <path d="M90 52 L105 52 M97.5 44.5 L97.5 59.5" stroke="#38bdf8" stroke-width="2"/>
+          <path d="M280 42 L298 42 M289 33 L289 51" stroke="#38bdf8" stroke-width="2"/>
+          <text x="115" y="45" fill="#bae6fd" font-size="12" font-family="sans-serif" font-weight="bold">Гидрофоб + Защита от пескоструя</text>
+        </svg>`,
+        stats: [
+          { num: "от 1 дня", label: "срок работ" },
+          { num: "100%", label: "безопасная химия" },
+          { num: "5.0 ★", label: "оценка клиентов" }
+        ],
+        quizMainTitle: "Подберите комплекс ухода под ваш автомобиль за 45 секунд",
+        bonusTitle: "Покрытие «Антидождь» передней полусферы в подарок",
+        steps: [
+          {
+            q: "1. Какой кузов у вашего автомобиля?",
+            options: [
+              { title: "Седан / Хэтчбек", desc: "Camry, Rio, Octavia, BMW 3/5 и др.", add: 12000 },
+              { title: "Кроссовер / Паркетник", desc: "TIGGO, Haval, RAV4, Sportage, X5", add: 15500 },
+              { title: "Большой внедорожник / Минивэн", desc: "Land Cruiser, Tank 500, Multivan", add: 19500 },
+              { title: "Новый авто из салона", desc: "Нужна защита с первых километров", add: 24000 }
+            ]
+          },
+          {
+            q: "2. Какая задача сейчас актуальнее всего?",
+            options: [
+              { title: "Полировка + Керамика кузова", desc: "Убрать «паутинку» и дать глубокий блеск", add: 6000 },
+              { title: "Оклейка зон риска бронеплёнкой", desc: "Капот, фары, бампер, стойки от сколов", add: 22000 },
+              { title: "Полная химчистка салона", desc: "Потолок, сиденья, пол, багажник + озонация", add: 0 },
+              { title: "Предпродажная подготовка", desc: "Поднять ликвидность и цену авто на 100+ тыс.", add: 4000 }
+            ]
+          },
+          {
+            q: "3. Когда планируете заезд в студию?",
+            options: [
+              { title: "В ближайшие 2–3 дня", desc: "Подберём ближайшее свободное окно", add: 0 },
+              { title: "На выходных", desc: "Забронируем бокс под вас заранее", add: 0 },
+              { title: "В течение месяца", desc: "Пока прицениваюсь, зафиксируйте скидку", add: 0 },
+              { title: "Нужен осмотр мастера", desc: "Приеду на бесплатную оценку света на 10 мин", add: 0 }
+            ]
+          }
+        ],
+        casesHeading: "Примеры работ нашей студии в Волгограде",
+        casesSub: "Честные фото До/После и понятное ценообразование без скрытых доплат",
+        cases: [
+          { district: "Geely Monjaro • Новый из салона", name: "Бронирование зон риска полиуретаном", desc: "Оклеили капот, фары, полосу на крыше, ниши под ручками и глянец в салоне.", price: "44 000 ₽", time: "Срок: 2 дня" },
+          { district: "Toyota Camry XV70 • Чёрный цвет", name: "Восстановительная полировка + Керамика 2 слоя", desc: "Убрали 95% царапин после моек, вернули зеркальный чёрный цвет и мощный гидрофоб.", price: "24 500 ₽", time: "Срок: 2 дня" },
+          { district: "Kia Sportage • Светлый салон", name: "Полная детейлинг-химчистка с разбором", desc: "Очистка кожи с кондиционером, ковролина, ремней безопасности и антибактериальная обработка.", price: "11 500 ₽", time: "Срок: 1 сутки" }
+        ]
+      },
+
+      turbaza: {
+        logo: "БВ",
+        brand: "Усадьба «Берег Волги»",
+        sub: "Домики, русская баня и чан в 15 минутах от центра Волгограда",
+        address: "📍 Краснослободск / Волго-Ахтубинская пойма (сразу за танцующим мостом)",
+        phone: "+7 (937) 532-00-00",
+        rating: "Рейтинг 4.9 • Тёплые дома круглый год • Свой выход к воде и дубовый лес",
+        heroTitle: 'Перезагрузитесь от города в уютных домиках <span class="highlight">в Волго-Ахтубинской пойме</span>',
+        heroSub: "Всего 15–20 минут на авто от центра Волгограда: панорамные тёплые дома, горячий банный чан под звёздами, мангальная зона у каждого дома и тишина леса.",
+        bullets: [
+          "Тёплые полы, белоснежное бельё, кондиционер и посуда в каждом доме",
+          "Собственная огороженная мангальная зона и терраса с подсветкой",
+          "Настоящая баня на дровах и сибирский чан с пихтой и цитрусами",
+          "Можно с детьми и воспитанными питомцами, закрытая парковка"
+        ],
+        ctaNote: "Проверьте свободные даты за 30 секунд + 1 час банного чана или вязанка дров в подарок",
+        svg: `<svg viewBox="0 0 420 210" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M130 155 L210 42 L290 155 Z" fill="#1e352d" stroke="#34d399" stroke-width="2.5"/>
+          <path d="M162 155 L210 82 L258 155 Z" fill="#f59e0b" fill-opacity="0.28" stroke="#fbbf24" stroke-width="1.5"/>
+          <line x1="210" y1="82" x2="210" y2="155" stroke="#fbbf24" stroke-width="1.5"/>
+          <path d="M55 155 L82 95 L109 155 Z" fill="#14532d"/><path d="M312 155 L340 90 L368 155 Z" fill="#14532d"/>
+          <path d="M30 172 Q120 162 210 172 T390 172" stroke="#38bdf8" stroke-width="2.5" fill="none"/>
+          <circle cx="330" cy="48" r="14" fill="#fde68a" fill-opacity="0.85"/>
+          <text x="115" y="196" fill="#a7f3d0" font-size="12" font-family="sans-serif" font-weight="bold">А-фрейм и семейные коттеджи у воды</text>
+        </svg>`,
+        stats: [
+          { num: "15 мин", label: "от центра Волгограда" },
+          { num: "2–10 чел.", label: "вместимость домов" },
+          { num: "365 дн.", label: "работаем круглый год" }
+        ],
+        quizMainTitle: "Проверьте свободные домики и рассчитайте стоимость отдыха",
+        bonusTitle: "Сет для растопки мангала + скидка 10% на баню/чан",
+        steps: [
+          {
+            q: "1. Какой компанией планируете приехать?",
+            options: [
+              { title: "Вдвоём (Романтический выезд)", desc: "Панорамный А-фрейм на двоих", add: 5500 },
+              { title: "Семья с детьми (3–4 гостя)", desc: "Просторный дом со спальней и кухней", add: 7500 },
+              { title: "Дружеская компания (5–8 гостей)", desc: "Большой коттедж с верандой", add: 11500 },
+              { title: "День рождения / Мероприятие", desc: "Беседка / Банкетный зал + домики", add: 15000 }
+            ]
+          },
+          {
+            q: "2. Какие дни вас интересуют?",
+            options: [
+              { title: "Будние дни (Пн–Чт)", desc: "Самый выгодный тариф и тишина", add: 0 },
+              { title: "Пятница или Суббота (1 сутки)", desc: "Популярные выходные", add: 2000 },
+              { title: "Полный уикенд (Пт–Вс, 2 суток)", desc: "Выгодный пакет выходного дня", add: 6500 },
+              { title: "Дневной отдых без ночёвки", desc: "Тёплая беседка с мангалом и территорией", add: -2000 }
+            ]
+          },
+          {
+            q: "3. Нужна ли русская баня на дровах или горячий чан?",
+            options: [
+              { title: "Да, горячий чан с хвоей/цитрусами", desc: "Идеально вечером на свежем воздухе", add: 4000 },
+              { title: "Да, баня на дровах с вениками", desc: "Аренда от 2 часов для вашей компании", add: 3000 },
+              { title: "Хотим и баню, и чан!", desc: "Полный SPA-пакет со скидкой", add: 6000 },
+              { title: "Пока только домик и мангал", desc: "Решим уже на месте", add: 0 }
+            ]
+          }
+        ],
+        casesHeading: "Наши домики и форматы отдыха",
+        casesSub: "Живые условия без сюрпризов — всё готово к вашему приезду",
+        cases: [
+          { district: "До 4 гостей • Панорамный вид на дубраву", name: "Дом A-Frame «Лесной» с террасой", desc: "Второй свет, кухня, тропический душ, Wi-Fi, собственная костровая чаша и мангал.", price: "от 5 500 ₽ / сут.", time: "Заезд 14:00" },
+          { district: "До 8 гостей • Идеально для двух семей", name: "Семейный коттедж «Волжский» (2 спальни)", desc: "Большая гостиная, посудомойка, крытая веранда на 10 человек и приватный чан у крыльца.", price: "от 9 500 ₽ / сут.", time: "Заезд 14:00" },
+          { district: "До 12 гостей • Дневной или вечерний отдых", name: "Банный комплекс + Тёплая беседка", desc: "Парная на дубовых дровах, купель, комната отдыха с самоваром и мангальная площадка.", price: "от 2 200 ₽ / час", time: "От 3 часов" }
+        ]
+      }
+    };
+
+    let currentNiche = "turbaza";
+    let currentStep = 0;
+    let answers = [0, 0, 0];
+
+    function switchNiche(key, btnEl) {
+      currentNiche = key;
+      currentStep = 0;
+      answers = [0, 0, 0];
+      document.body.setAttribute("data-theme", key);
+
+      document.querySelectorAll(".fb-tab").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+
+      document.getElementById("inpBrand").value = "";
+      document.getElementById("inpAddress").value = "";
+      document.getElementById("inpPhone").value = "";
+
+      renderNiche();
+    }
+
+    function renderNiche() {
+      const d = NICHES[currentNiche];
+      document.getElementById("uiLogo").textContent = d.logo;
+      document.getElementById("uiBrandName").textContent = d.brand;
+      document.getElementById("uiBrandSub").textContent = d.sub;
+      document.getElementById("uiAddress").textContent = d.address;
+      document.getElementById("uiPhone").textContent = d.phone;
+      document.getElementById("uiRatingText").textContent = d.rating;
+      document.getElementById("uiHeroTitle").innerHTML = d.heroTitle;
+      document.getElementById("uiHeroSub").textContent = d.heroSub;
+      document.getElementById("uiCtaNote").textContent = d.ctaNote;
+      document.getElementById("uiSvgWrap").innerHTML = d.svg;
+      document.getElementById("uiQuizMainTitle").textContent = d.quizMainTitle;
+      document.getElementById("uiBonusTitle").textContent = d.bonusTitle;
+      document.getElementById("uiCasesHeading").textContent = d.casesHeading;
+      document.getElementById("uiCasesSub").textContent = d.casesSub;
+      document.getElementById("uiFooterBrand").textContent = "© 2026 " + d.brand;
+
+      document.getElementById("uiBullets").innerHTML = d.bullets.map(b => `
+        <div class="bullet-card"><span class="bullet-check">✓</span><span>${b}</span></div>
+      `).join("");
+
+      document.getElementById("uiStats").innerHTML = d.stats.map(s => `
+        <div class="stat-box"><div class="stat-num">${s.num}</div><div class="stat-label">${s.label}</div></div>
+      `).join("");
+
+      document.getElementById("uiCasesGrid").innerHTML = d.cases.map(c => `
+        <div class="case-card">
+          <div>
+            <div class="case-district">${c.district}</div>
+            <div class="case-name">${c.name}</div>
+            <div class="case-desc">${c.desc}</div>
+          </div>
+          <div class="case-footer">
+            <span class="case-price">${c.price}</span>
+            <span class="case-time">${c.time}</span>
+          </div>
+        </div>
+      `).join("");
+
+      renderQuizStep();
+    }
+
+    function calculateEstimate() {
+      const steps = NICHES[currentNiche].steps;
+      let total = 0;
+      for (let i = 0; i < 3; i++) {
+        const idx = answers[i] || 0;
+        total += steps[i].options[idx].add;
+      }
+      if (total < 3500) total = 3500;
+      return "≈ " + total.toLocaleString("ru-RU") + " ₽";
+    }
+
+    function renderQuizStep() {
+      const d = NICHES[currentNiche];
+      const container = document.getElementById("quizStepContainer");
+      const progress = ((currentStep + 1) / 4) * 100;
+      document.getElementById("progressFill").style.width = progress + "%";
+      document.getElementById("quizStepLabel").textContent = `Шаг ${currentStep + 1} из 4 • Онлайн-калькулятор`;
+      document.getElementById("liveEstimate").textContent = calculateEstimate();
+
+      const btnBack = document.getElementById("btnBack");
+      const btnNext = document.getElementById("btnNext");
+      btnBack.style.visibility = currentStep > 0 ? "visible" : "hidden";
+
+      if (currentStep < 3) {
+        btnNext.style.display = "inline-flex";
+        const stepObj = d.steps[currentStep];
+        container.innerHTML = `
+          <div class="quiz-question">${stepObj.q}</div>
+          <div class="options-grid">
+            ${stepObj.options.map((opt, idx) => `
+              <div class="opt-card ${answers[currentStep] === idx ? 'selected' : ''}" onclick="selectOption(${idx})">
+                <div class="opt-title">${opt.title}</div>
+                <div class="opt-desc">${opt.desc}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else {
+        btnNext.style.display = "none";
+        container.innerHTML = `
+          <div class="quiz-question">4. Куда отправить готовый расчёт (${calculateEstimate()}) и закрепить ваш бонус?</div>
+          <div class="lead-form">
+            <select id="leadWay">
+              <option value="WhatsApp">Написать в WhatsApp (без звонка)</option>
+              <option value="Telegram">Написать в Telegram (без звонка)</option>
+              <option value="Звонок мастера">Позвонить и проконсультировать (5 мин)</option>
+            </select>
+            <input type="text" id="leadName" placeholder="Ваше имя (например, Алексей)" />
+            <input type="tel" id="leadPhone" placeholder="+7 (9__) ___-__-__" />
+            <button class="btn-primary" style="justify-content:center;" onclick="submitLead()">Получить расчёт + Забрать подарок →</button>
+          </div>
+          <div style="font-size:12px; color:var(--muted);">Нажимая кнопку, вы увидите демонстрацию того, как заявка прилетает владельцу бизнеса в Telegram.</div>
+        `;
+      }
+    }
+
+    function selectOption(idx) {
+      answers[currentStep] = idx;
+      renderQuizStep();
+    }
+
+    function nextStep() {
+      if (currentStep < 3) {
+        currentStep++;
+        renderQuizStep();
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 0) {
+        currentStep--;
+        renderQuizStep();
+      }
+    }
+
+    function submitLead() {
+      const d = NICHES[currentNiche];
+      const name = document.getElementById("leadName").value.trim() || "Клиент с сайта";
+      const phone = document.getElementById("leadPhone").value.trim() || "+7 (905) 332-XX-XX";
+      const way = document.getElementById("leadWay").value;
+      const brand = document.getElementById("uiBrandName").textContent;
+
+      const summary = d.steps.map((s, i) => "• " + s.options[answers[i]].title).join("\n");
+      const msg = `🔥 Новая заявка с квиз-сайта «${brand}»!\n\n👤 Имя: ${name}\n📞 Телефон: ${phone}\n💬 Способ связи: ${way}\n💰 Предварительный расчёт: ${calculateEstimate()}\n\n📋 Выбранные параметры:\n${summary}\n🎁 Активирован бонус: ${d.bonusTitle}`;
+
+      document.getElementById("tgBubbleText").textContent = msg;
+      document.getElementById("tgModal").classList.add("show");
+    }
+
+    function closeModal() {
+      document.getElementById("tgModal").classList.remove("show");
+    }
+
+    function toggleCustomizer() {
+      document.getElementById("customizerDrawer").classList.toggle("open");
+    }
+
+    function applyCustomBrand() {
+      const d = NICHES[currentNiche];
+      const b = document.getElementById("inpBrand").value.trim();
+      const a = document.getElementById("inpAddress").value.trim();
+      const p = document.getElementById("inpPhone").value.trim();
+
+      const finalBrand = b || d.brand;
+      document.getElementById("uiBrandName").textContent = finalBrand;
+      document.getElementById("uiFooterBrand").textContent = "© 2026 " + finalBrand;
+      document.getElementById("uiLogo").textContent = b ? b.slice(0, 2).toUpperCase() : d.logo;
+      document.getElementById("uiAddress").textContent = a ? ("📍 " + a) : d.address;
+      document.getElementById("uiPhone").textContent = p || d.phone;
+    }
+
+    function hideFreelancerBar() {
+      document.getElementById("freelancerBar").classList.add("hidden");
+      document.getElementById("restoreBtn").style.display = "block";
+    }
+
+    function showFreelancerBar() {
+      document.getElementById("freelancerBar").classList.remove("hidden");
+      document.getElementById("restoreBtn").style.display = "none";
+    }
+
+    renderNiche();
+  </script>
+</body>
+</html>
